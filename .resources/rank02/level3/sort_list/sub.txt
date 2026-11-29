@@ -36,4 +36,4 @@ struct s_list {
     int data;
     t_list *next;
 };
-YOU MUST TEST WITH YOUR LIST.H FILE JUST FOR THIS SHELL.
+The practice shell supplies list.h when running the tester.
