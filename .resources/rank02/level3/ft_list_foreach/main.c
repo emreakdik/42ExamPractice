@@ -1,42 +1,34 @@
-#include <stdlib.h>
-#include <stdio.h>
+#include <assert.h>
+#include <stddef.h>
 #include "ft_list.h"
 
-void ft_putnbr(void *data)
-{
-	int *i;
+static void *visited[3];
+static size_t count;
 
-	i = data;
-	printf("%d", *i);
+static void record(void *data)
+{
+    assert(count < sizeof visited / sizeof visited[0] && "too many callback calls");
+    visited[count++] = data;
 }
 
-void ft_list_push_front(t_list **begin_list, void *data)
+int main(void)
 {
-	t_list *new;
+    int first = 42;
+    int last = 42;
+    t_list tail = {NULL, &last};
+    t_list middle = {&tail, &first};
+    t_list head = {&middle, &first};
 
-	new = malloc(sizeof(t_list));
-	new->data = data;
-	new->next = *begin_list;
-	*begin_list = new;
-}
+    ft_list_foreach(NULL, record);
+    assert(count == 0 && "no callback for an empty list");
 
+    ft_list_foreach(&tail, record);
+    assert(count == 1 && visited[0] == &last && "callback for a single node");
 
-
-int main()
-{
-	t_list *list;
-	int i;
-	int *data;
-
-	i = 0;
-	list = NULL;
-	while (i < 10)
-	{
-		data = malloc(sizeof(int));
-		*data = i;
-		ft_list_push_front(&list, data);
-		i++;
-	}
-	ft_list_foreach(list, &ft_putnbr);
-	return (0);
+    count = 0;
+    ft_list_foreach(&head, record);
+    assert(count == 3 && "one callback per node");
+    assert(visited[0] == &first && visited[1] == &first && visited[2] == &last
+        && "callback receives each data pointer in order");
+    return 0;
 }

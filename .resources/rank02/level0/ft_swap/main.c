@@ -1,22 +1,18 @@
-#include <unistd.h>
-#include <stdio.h>
-void    ft_swap(int *a, int *b);
+#include <assert.h>
+#include <limits.h>
 
+void ft_swap(int *a, int *b);
 
-int	main(void)
+int main(void)
 {
-	int	*a;
-	int	*b;
-	int	n1;
-	int	n2;
+    int a = INT_MIN;
+    int b = INT_MAX;
 
-	n1 = 9;
-	n2 = 6;
-	a = &n1;
-	b = &n2;
-	printf("Value of n1 is: %u and the value of n2 is: %u.", *a, *b);
-	ft_swap(a, b);
-	printf("\n");
-	printf("Now the value of n1 is: %u and the value of n2 is: %u.", *a, *b);
-	printf("\n");
+    ft_swap(&a, &b);
+    assert(a == INT_MAX && b == INT_MIN && "swap both values");
+    ft_swap(&a, &b);
+    assert(a == INT_MIN && b == INT_MAX && "swap them back");
+    ft_swap(&a, &a);
+    assert(a == INT_MIN && "swap a value with itself");
+    return 0;
 }

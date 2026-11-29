@@ -1,31 +1,19 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include <assert.h>
+#include <stddef.h>
+#include "ft_list.h"
 
-typedef struct s_list
+int ft_list_size(t_list *begin_list);
+
+int main(void)
 {
-    struct s_list *next;
-    void          *data;
-} t_list;
+    int value = 42;
+    t_list tail = {NULL, &value};
+    t_list middle = {&tail, NULL};
+    t_list head = {&middle, &value};
 
-
-int	ft_list_size(t_list *begin_list);
-
-
-int	main(void)
-{
-	int n = 0;
-
-	t_list *c = malloc(sizeof(*c));
-	c->next = 0;
-	c->data = &n;
-
-	t_list *b = malloc(sizeof(*b));
-	b->next = c;
-	b->data = &n;
-
-	t_list *a = malloc(sizeof(*a));
-	a->next = b;
-	a->data = &n;
-
-	printf("%d\n", ft_list_size(a));
+    assert(ft_list_size(NULL) == 0 && "empty list");
+    assert(ft_list_size(&tail) == 1 && "single node");
+    assert(ft_list_size(&middle) == 2 && "count a node with a NULL payload");
+    assert(ft_list_size(&head) == 3 && "count repeated payloads separately");
+    return 0;
 }
